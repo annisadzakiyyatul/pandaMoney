@@ -662,12 +662,17 @@ window.addEventListener('keydown', function (e) {
 });
 
 /* =========================================
-   EVENT KLIK LAYAR
+   EVENT KLIK / SENTUH LAYAR
    ========================================= */
 
 board.addEventListener('click', function () {
     if (!isStarted) {
         startGame();
+        return;
+    }
+
+    if (isMoving) {
+        jump();
     }
 });
 
