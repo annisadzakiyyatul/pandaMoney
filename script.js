@@ -11,7 +11,9 @@
 
 let isMoving = false;
 let isStarted = false;
-let isJumping = false;
+let jumpCount = 0;
+const MAX_JUMPS = 2;
+let currentJumpHandler = null;
 let gameOverPlayed = false;
 let canRetry = false;
 let boxCount = 0;
@@ -42,6 +44,11 @@ bgm.addEventListener('ended', function () {
     if (!isMoving) return;
 
     isMoving = false;
+
+    if (currentJumpHandler) {
+        dino.removeEventListener('transitionend', currentJumpHandler);
+        currentJumpHandler = null;
+    }
 
     setTimeout(function () {
         canRetry = true;
@@ -162,7 +169,7 @@ const audioPaths = {
 
 const poolSizes = {
     coin: 12,
-    jump: 3,
+    jump: 4,
     explosion: 2,
     lose: 1
 };
@@ -596,6 +603,11 @@ function gameLoop(now) {
         ) {
             isMoving = false;
 
+            if (currentJumpHandler) {
+                dino.removeEventListener('transitionend', currentJumpHandler);
+                currentJumpHandler = null;
+            }
+
             bgm.pause();
             bgm.currentTime = 0;
 
@@ -619,17 +631,30 @@ function gameLoop(now) {
 }
 
 /* =========================================
-   SISTEM LOMPAT PANDA
+   SISTEM LOMPAT PANDA (BISA DOUBLE JUMP)
    ========================================= */
 
 function jump() {
-    if (!isMoving || isJumping) return;
+    if (!isMoving || jumpCount >= MAX_JUMPS) return;
 
-    isJumping = true;
-
+    jumpCount++;
     let goingUp = true;
 
     playSound('jump');
+
+    /* Hapus listener lompatan sebelumnya kalau lagi double jump di udara */
+    if (currentJumpHandler) {
+        dino.removeEventListener('transitionend', currentJumpHandler);
+        currentJumpHandler = null;
+    }
+
+    const currentBottom = parseFloat(window.getComputedStyle(dino).marginBottom) || 0;
+    const jump1Height = isMobile ? 145 : 200;
+    const targetHeight = (jumpCount === 1)
+        ? jump1Height
+        : Math.max(jump1Height + (isMobile ? 80 : 120), currentBottom + (isMobile ? 95 : 135));
+
+    const fallDuration = (jumpCount === 2) ? '0.35s' : '0.27s';
 
     function handleJumpTransition(e) {
         if (e.propertyName !== 'margin-bottom') return;
@@ -637,31 +662,32 @@ function jump() {
         if (goingUp) {
             goingUp = false;
 
-            dino.style.transition = 'margin-bottom 0.27s ease-in';
+            dino.style.transition = `margin-bottom ${fallDuration} ease-in`;
             dino.style.marginBottom = '0px';
 
         } else {
-            isJumping = false;
+            jumpCount = 0;
+            currentJumpHandler = null;
 
             if (isMoving) {
                 dino.classList.remove('freeze');
             }
 
-            dino.removeEventListener(
-                'transitionend',
-                handleJumpTransition
-            );
+            dino.removeEventListener('transitionend', handleJumpTransition);
         }
     }
 
-    dino.addEventListener(
-        'transitionend',
-        handleJumpTransition
-    );
+    currentJumpHandler = handleJumpTransition;
+    dino.addEventListener('transitionend', handleJumpTransition);
+
+    /* Kunci posisi ketinggian saat ini dulu supaya lompatan kedua mulus dari udara */
+    dino.style.transition = 'none';
+    dino.style.marginBottom = currentBottom + 'px';
+    void dino.offsetHeight;
 
     dino.classList.add('freeze');
     dino.style.transition = 'margin-bottom 0.25s ease-out';
-    dino.style.marginBottom = isMobile ? '145px' : '200px';
+    dino.style.marginBottom = targetHeight + 'px';
 }
 
 /* =========================================
