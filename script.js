@@ -17,9 +17,10 @@ let canRetry = false;
 let boxCount = 0;
 let coinCount = 0;
 
-/* Kecepatan awal & tambahan kecepatan tiap 30 koin (pixel per detik) */
-const BASE_SPEED = 450;
-const SPEED_INCREMENT = 100;
+/* Deteksi layar HP & kecepatan awal + tambahan tiap 30 koin */
+const isMobile = window.innerWidth <= 768;
+const BASE_SPEED = isMobile ? 320 : 450;
+const SPEED_INCREMENT = isMobile ? 70 : 100;
 let currentSpeed = BASE_SPEED;
 
 let bgPos = 0;
@@ -307,7 +308,7 @@ function playSound(name, onEndedCallback) {
 const area = document.getElementById('area');
 const dino = document.getElementById('dino');
 dino.classList.add('freeze');
-dino.style.marginBottom = '15px';
+dino.style.marginBottom = '0px';
 const board = document.getElementById('board');
 const scoreEl = document.getElementById('score');
 const coinEl = document.getElementById('coin');
@@ -351,10 +352,11 @@ Object.assign(startBanner.style, {
     top: '45%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
+    width: '85%',
     fontFamily: "'Bungee', sans-serif",
-    fontSize: '28px',
+    fontSize: isMobile ? '18px' : '28px',
     color: 'white',
-    WebkitTextStroke: '1.5px black',
+    WebkitTextStroke: isMobile ? '1px black' : '1.5px black',
     textAlign: 'center',
     cursor: 'pointer',
     zIndex: '30',
@@ -510,11 +512,9 @@ function gameLoop(now) {
     }
 
     /* Munculkan kotak baru jika jarak cukup */
-    if (activeBoxes.length > 0) {
-        const lastBox = activeBoxes[activeBoxes.length - 1];
-        if (lastBox.x <= window.innerWidth - 500) {
-            createBox();
-        }
+    const spawnGap = isMobile ? 320 : 500;
+    if (activeBoxes.length === 0 || activeBoxes[activeBoxes.length - 1].x <= window.innerWidth - spawnGap) {
+        createBox();
     }
 
     /* Gerakkan semua koin */
@@ -529,20 +529,24 @@ function gameLoop(now) {
         }
     }
 
-    /* Cek tabrakan sekali per frame agar ringan */
+    /* Cek tabrakan dinamis menyesuaikan ukuran layar HP & Laptop */
     const dinoLeft = dino.offsetLeft;
     const dinoTop = dino.offsetTop;
+    const dinoW = dino.offsetWidth;
+    const dinoH = dino.offsetHeight;
 
     for (let i = activeCoins.length - 1; i >= 0; i--) {
         const coinElItem = activeCoins[i].el;
         const cLeft = coinElItem.offsetLeft;
         const cTop = coinElItem.offsetTop;
+        const cW = coinElItem.offsetWidth;
+        const cH = coinElItem.offsetHeight;
 
         if (
-            dinoLeft + 120 >= cLeft &&
-            dinoLeft + 25 <= cLeft + 48 &&
-            dinoTop + 130 >= cTop &&
-            dinoTop + 15 <= cTop + 48
+            dinoLeft + dinoW * 0.82 >= cLeft &&
+            dinoLeft + dinoW * 0.18 <= cLeft + cW &&
+            dinoTop + dinoH * 0.90 >= cTop &&
+            dinoTop + dinoH * 0.10 <= cTop + cH
         ) {
             playSound('coin');
             coinCount++;
@@ -562,12 +566,14 @@ function gameLoop(now) {
         const boxElItem = activeBoxes[i].el;
         const bLeft = boxElItem.offsetLeft;
         const bTop = boxElItem.offsetTop;
+        const bW = boxElItem.offsetWidth;
+        const bH = boxElItem.offsetHeight;
 
         if (
-            dinoLeft + 125 >= bLeft + 7 &&
-            dinoLeft + 25 <= bLeft + 73 &&
-            dinoTop + 125 >= bTop + 7 &&
-            dinoTop + 20 <= bTop + 73
+            dinoLeft + dinoW * 0.85 >= bLeft + bW * 0.08 &&
+            dinoLeft + dinoW * 0.18 <= bLeft + bW * 0.92 &&
+            dinoTop + dinoH * 0.85 >= bTop + bH * 0.08 &&
+            dinoTop + dinoH * 0.15 <= bTop + bH * 0.92
         ) {
             isMoving = false;
 
@@ -613,7 +619,7 @@ function jump() {
             goingUp = false;
 
             dino.style.transition = 'margin-bottom 0.27s ease-in';
-            dino.style.marginBottom = '15px';
+            dino.style.marginBottom = '0px';
 
         } else {
             isJumping = false;
@@ -636,7 +642,7 @@ function jump() {
 
     dino.classList.add('freeze');
     dino.style.transition = 'margin-bottom 0.25s ease-out';
-    dino.style.marginBottom = '205px';
+    dino.style.marginBottom = isMobile ? '145px' : '200px';
 }
 
 /* =========================================
