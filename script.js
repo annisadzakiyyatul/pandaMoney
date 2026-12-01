@@ -256,7 +256,6 @@ function playSound(name, onEndedCallback) {
         const source = audioCtx.createBufferSource();
         const gainNode = audioCtx.createGain();
 
-        /* Atur volume masing-masing efek suara */
         gainNode.gain.value = soundVolumes[name] ?? 1.0;
 
         source.buffer = item.buffer;
@@ -409,7 +408,7 @@ function show_explode(boxLeft) {
 
     explode.className = 'explode';
     explode.style.marginLeft = boxLeft;
-    explode.style.marginBottom = '15px';
+    explode.style.marginBottom = '0px';
     explode.style.bottom = '0px';
 
     area.appendChild(explode);
@@ -442,7 +441,7 @@ function createBox() {
 
     box.className = 'box';
     box.style.marginLeft = startX + 'px';
-    box.style.marginBottom = '15px';
+    box.style.marginBottom = '0px';
     box.style.bottom = '0px';
 
     area.appendChild(box);
