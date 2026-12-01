@@ -240,6 +240,13 @@ function unlockAudioHardware() {
 }
 
 function playSound(name, onEndedCallback) {
+    const soundVolumes = {
+        coin: 0.45,
+        jump: 0.45,
+        explosion: 2.8,
+        lose: 1.0
+    };
+
     if (audioCtx && webAudioBuffers[name]) {
         if (audioCtx.state === 'suspended') {
             audioCtx.resume().catch(() => {});
@@ -249,8 +256,8 @@ function playSound(name, onEndedCallback) {
         const source = audioCtx.createBufferSource();
         const gainNode = audioCtx.createGain();
 
-        /* Perkeras volume khusus efek ledakan */
-        gainNode.gain.value = (name === 'explosion') ? 2.8 : 1.0;
+        /* Atur volume masing-masing efek suara */
+        gainNode.gain.value = soundVolumes[name] ?? 1.0;
 
         source.buffer = item.buffer;
         source.connect(gainNode);
@@ -275,6 +282,8 @@ function playSound(name, onEndedCallback) {
     if (!targetAudio.paused) {
         targetAudio.pause();
     }
+
+    targetAudio.volume = Math.min(soundVolumes[name] ?? 1.0, 1.0);
 
     if (Math.abs(targetAudio.currentTime - offset) > 0.05) {
         try {
