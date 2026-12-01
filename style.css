@@ -27,6 +27,7 @@ h5 {
     overflow: hidden;        
     background-image: url('images/background/hutan.png');
     background-size: cover; 
+    background-position: 0px center;
     transition: background-image 1s ease-in-out;        
 }
 
@@ -66,7 +67,7 @@ h5 {
     background: url('images/panda/run1.png');
     background-size: 100% 100%;
     position: absolute;
-    margin-bottom: 55px;
+    margin-bottom: 15px;
     margin-left: 50px;
     animation: lari 0.3s infinite; 
     transition: margin-bottom 0.5s ease;   
@@ -84,7 +85,7 @@ h5 {
 .box {
     width: 80px;
     height: 80px;
-    margin-bottom: 55px;
+    margin-bottom: 15px;
     position: absolute;    
     background: url('images/obstacle/redbox.jpeg');
     background-size: 100% 100%;
@@ -133,7 +134,7 @@ h5 {
     height: 180px;
     position: absolute;
     left: -50px;
-    margin-bottom: 55px;
+    margin-bottom: 15px;
     background: url("images/effect/meledak.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
