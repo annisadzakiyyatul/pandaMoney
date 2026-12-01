@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Dino Run</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="board">
+        <div id="header">
+            <h2>SCORE : <span id="score">0</span> M</h2>
+            <h5>Created by Septian Eko Prasetyo, S.Pd., M.Eng. | Modified by Annisa' Dzakiyyatul Mubarokah - 2605090079</h5>
+            <h3>COIN : <span id="coin">0</span></h3>
+        </div>
+
+        <div id="area">
+            <div id="dino"></div>
+        </div>
+
+        <div id="game-over">
+            <h2>GAME OVER</h2>
+            <p>Skor Kamu: <span id="final_score">0</span></p>
+            <button onclick="retryGame()">Retry</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
