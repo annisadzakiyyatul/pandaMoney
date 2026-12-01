@@ -649,12 +649,12 @@ function jump() {
     }
 
     const currentBottom = parseFloat(window.getComputedStyle(dino).marginBottom) || 0;
-    const jump1Height = isMobile ? 145 : 200;
+    const jump1Height = isMobile ? 120 : 165;
     const targetHeight = (jumpCount === 1)
         ? jump1Height
-        : Math.max(jump1Height + (isMobile ? 80 : 120), currentBottom + (isMobile ? 95 : 135));
+        : Math.max(jump1Height + (isMobile ? 65 : 95), currentBottom + (isMobile ? 75 : 110));
 
-    const fallDuration = (jumpCount === 2) ? '0.35s' : '0.27s';
+    const fallDuration = (jumpCount === 2) ? '0.32s' : '0.25s';
 
     function handleJumpTransition(e) {
         if (e.propertyName !== 'margin-bottom') return;
@@ -686,7 +686,7 @@ function jump() {
     void dino.offsetHeight;
 
     dino.classList.add('freeze');
-    dino.style.transition = 'margin-bottom 0.25s ease-out';
+    dino.style.transition = 'margin-bottom 0.23s ease-out';
     dino.style.marginBottom = targetHeight + 'px';
 }
 
