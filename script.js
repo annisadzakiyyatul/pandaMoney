@@ -19,7 +19,7 @@ let coinCount = 0;
 
 /* Kecepatan awal & tambahan kecepatan tiap 30 koin (pixel per detik) */
 const BASE_SPEED = 450;
-const SPEED_INCREMENT = 50;
+const SPEED_INCREMENT = 100;
 let currentSpeed = BASE_SPEED;
 
 let bgPos = 0;
@@ -29,13 +29,34 @@ const activeBoxes = [];
 const activeCoins = [];
 
 /* =========================================
-   MUSIK LATAR (BGM)
+   MUSIK LATAR (BGM) & KONDISI MENANG
    ========================================= */
 
 const bgm = new Audio('audio/mmm-cortis.mp3');
 bgm.preload = 'auto';
-bgm.loop = true;
+bgm.loop = false;
 bgm.volume = 0.90;
+
+bgm.addEventListener('ended', function () {
+    if (!isMoving) return;
+
+    isMoving = false;
+
+    setTimeout(function () {
+        canRetry = true;
+    }, 500);
+
+    const gameOverBox = document.getElementById('game-over');
+    gameOverBox.querySelector('h2').innerHTML = 'KAMU MENANG!';
+    gameOverBox.querySelector('button').innerHTML = 'Main Lagi';
+    document.getElementById('final_score').innerHTML = scoreEl.innerHTML;
+    gameOverBox.style.display = 'block';
+
+    dino.className = 'freeze';
+    activeBoxes.forEach(item => {
+        item.el.classList.add('freeze');
+    });
+});
 
 /* Pengaturan jeda awal MP3 (dalam detik) */
 const MANUAL_OFFSET = {
@@ -225,9 +246,14 @@ function playSound(name, onEndedCallback) {
 
         const item = webAudioBuffers[name];
         const source = audioCtx.createBufferSource();
+        const gainNode = audioCtx.createGain();
+
+        /* Perkeras volume khusus efek ledakan */
+        gainNode.gain.value = (name === 'explosion') ? 2.8 : 1.0;
 
         source.buffer = item.buffer;
-        source.connect(audioCtx.destination);
+        source.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
 
         if (onEndedCallback) {
             source.onended = onEndedCallback;
