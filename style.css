@@ -23,7 +23,7 @@ h5 {
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;        
     background-image: url('images/background/hutan.png');
     background-size: cover; 
@@ -181,4 +181,56 @@ h5 {
 
 #game-over button:hover {
     background-color: #cc0000;
+}
+
+/* TAMPILAN KHUSUS LAYAR HP */
+@media (max-width: 768px) {
+    #header {
+        align-items: center;
+        padding: 10px 15px;
+    }
+
+    h2, h3 {
+        font-size: 16px;
+        margin-inline: 0;
+        white-space: nowrap;
+    }
+
+    h5 {
+        font-size: 8px;
+        margin-inline: 8px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    #dino {
+        width: 90px;
+        height: 90px;
+        margin-left: 20px;
+    }
+
+    .box {
+        width: 50px;
+        height: 50px;
+    }
+
+    .coin_sprite {
+        width: 32px;
+        height: 32px;
+    }
+
+    .explode {
+        width: 110px;
+        height: 110px;
+        left: -30px;
+    }
+
+    #game-over {
+        width: 75%;
+        padding: 20px;
+    }
+
+    #game-over h2 {
+        font-size: 22px;
+    }
 }
