@@ -36,7 +36,7 @@ const activeCoins = [];
 const bgm = new Audio('audio/mmm-cortis.mp3');
 bgm.preload = 'auto';
 bgm.loop = false;
-bgm.volume = 0.90;
+bgm.volume = 1.0;
 
 bgm.addEventListener('ended', function () {
     if (!isMoving) return;
@@ -75,6 +75,17 @@ const isHttpServer = window.location.protocol.startsWith('http');
 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 const audioCtx = (isHttpServer && AudioContextClass) ? new AudioContextClass() : null;
 const webAudioBuffers = {};
+
+/* Penguat volume musik latar (BGM) */
+if (audioCtx) {
+    try {
+        const bgmSource = audioCtx.createMediaElementSource(bgm);
+        const bgmGain = audioCtx.createGain();
+        bgmGain.gain.value = 1.8;
+        bgmSource.connect(bgmGain);
+        bgmGain.connect(audioCtx.destination);
+    } catch (e) {}
+}
 
 function findSoundStart(buffer) {
     const data = buffer.getChannelData(0);
