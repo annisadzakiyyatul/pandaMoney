@@ -28,7 +28,9 @@ h5 {
     background-image: url('images/background/hutan.png');
     background-size: cover; 
     background-position: 0px center;
-    transition: background-image 1s ease-in-out;        
+    transition: background-image 1s ease-in-out;
+    touch-action: manipulation;
+    user-select: none;
 }
 
 #area {
