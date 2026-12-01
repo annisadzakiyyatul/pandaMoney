@@ -69,7 +69,7 @@ h5 {
     background: url('images/panda/run1.png');
     background-size: 100% 100%;
     position: absolute;
-    margin-bottom: 15px;
+    margin-bottom: 0px;
     margin-left: 50px;
     animation: lari 0.3s infinite; 
     transition: margin-bottom 0.5s ease;   
