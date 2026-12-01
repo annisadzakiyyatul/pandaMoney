@@ -662,10 +662,13 @@ window.addEventListener('keydown', function (e) {
 });
 
 /* =========================================
-   EVENT KLIK / SENTUH LAYAR
+   EVENT KLIK & SENTUH LAYAR (HP & LAPTOP)
    ========================================= */
 
-board.addEventListener('click', function () {
+function handleScreenTap(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    if (e.type === 'touchstart') e.preventDefault();
+
     if (!isStarted) {
         startGame();
         return;
@@ -674,7 +677,10 @@ board.addEventListener('click', function () {
     if (isMoving) {
         jump();
     }
-});
+}
+
+board.addEventListener('touchstart', handleScreenTap, { passive: false });
+board.addEventListener('click', handleScreenTap);
 
 /* =========================================
    GAME OVER DAN RETRY
