@@ -19,10 +19,10 @@ let canRetry = false;
 let boxCount = 0;
 let coinCount = 0;
 
-/* Deteksi layar HP & kecepatan awal + tambahan tiap 30 koin */
+/* Deteksi layar HP & kecepatan awal + tambahan tiap 60 koin */
 const isMobile = window.innerWidth <= 768;
 const BASE_SPEED = isMobile ? 320 : 450;
-const SPEED_INCREMENT = isMobile ? 70 : 100;
+const SPEED_INCREMENT = isMobile ? 35 : 50;
 let currentSpeed = BASE_SPEED;
 
 let bgPos = 0;
@@ -578,8 +578,8 @@ function gameLoop(now) {
             coinCount++;
             coinEl.innerHTML = coinCount;
 
-            /* Tambah kecepatan setiap kelipatan 30 koin */
-            if (coinCount % 30 === 0) {
+            /* Tambah kecepatan setiap kelipatan 75 koin */
+            if (coinCount % 75 === 0) {
                 currentSpeed += SPEED_INCREMENT;
             }
 
